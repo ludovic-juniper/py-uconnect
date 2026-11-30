@@ -27,7 +27,11 @@ c = Client(login, password, pin, brand=brand, dev_mode=dev_mode)
 c.refresh()
 
 if pin:
-    for veh_vin in c.get_vehicles():
+    vehicles = c.get_vehicles()
+    for veh_vin in vehicles:
+        if vehicles[veh_vin].plugged_in is False:
+            print(f"Deep refresh skipped for {veh_vin}: vehicle is not plugged in")
+            continue
         try:
             c.force_refresh(veh_vin)
         except Exception as err:

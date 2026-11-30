@@ -119,6 +119,8 @@ python cli.py FIAT_EU 'foo@bar.com' 'very_secret'
 
 # With a PIN: sends a DEEPREFRESH command (PIN-authenticated) to force the
 # server to fetch fresh data from the vehicle before reading it
+# (skipped with a notice when the vehicle is not plugged in, since the API
+# rejects deep refreshes in that case with HTTP 403)
 python cli.py FIAT_EU 'foo@bar.com' 'very_secret' '1234'
 ```
 
