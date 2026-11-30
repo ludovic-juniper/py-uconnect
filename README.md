@@ -122,6 +122,10 @@ python cli.py FIAT_EU 'foo@bar.com' 'very_secret'
 # (skipped with a notice when the vehicle is not plugged in, since the API
 # rejects deep refreshes in that case with HTTP 403)
 python cli.py FIAT_EU 'foo@bar.com' 'very_secret' '1234'
+
+# With --vf: refresh via the PIN-authenticated VF (location) command instead
+# of DEEPREFRESH, which also works while the vehicle is not plugged in
+python cli.py FIAT_EU 'foo@bar.com' 'very_secret' '1234' --vf
 ```
 
 ## Additional API methods
